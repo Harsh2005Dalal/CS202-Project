@@ -1,0 +1,4 @@
+pycparser
+networkx
+graphviz
+streamlit

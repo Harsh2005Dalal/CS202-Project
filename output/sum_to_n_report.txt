@@ -1,0 +1,49 @@
+CFG Analysis Report: sum_to_n
+============================================================
+
+BASIC BLOCKS
+----------------------------------------
+BB1 [ENTRY]
+  Instructions    : decl sum
+decl i
+sum = 0
+i = 1
+  IN (ReachDefs)  : set()
+  IN (LiveVars)   : {'n'}
+  OUT (LiveVars)  : {'i', 'sum', 'n'}
+
+BB2 [EXIT]
+  Instructions    : (empty)
+  IN (ReachDefs)  : {('i', 4), ('sum', 1), ('i', 1), ('sum', 4)}
+  IN (LiveVars)   : set()
+  OUT (LiveVars)  : set()
+
+BB3 [WHILE_COND]
+  Instructions    : while ((i <= n))
+  IN (ReachDefs)  : {('i', 4), ('sum', 1), ('i', 1), ('sum', 4)}
+  IN (LiveVars)   : {'i', 'sum', 'n'}
+  OUT (LiveVars)  : {'i', 'sum', 'n'}
+
+BB4 [WHILE_BODY]
+  Instructions    : sum = (sum + i)
+i = (i + 1)
+  IN (ReachDefs)  : {('i', 4), ('sum', 1), ('i', 1), ('sum', 4)}
+  IN (LiveVars)   : {'i', 'sum', 'n'}
+  OUT (LiveVars)  : {'i', 'sum', 'n'}
+
+BB5 [WHILE_EXIT]
+  Instructions    : return sum
+  IN (ReachDefs)  : {('i', 4), ('sum', 1), ('i', 1), ('sum', 4)}
+  IN (LiveVars)   : {'sum'}
+  OUT (LiveVars)  : set()
+
+
+STATIC ANALYSIS RESULTS
+----------------------------------------
+No uninitialized variable issues.
+
+No dead assignments.
+
+OPTIMIZATIONS APPLIED
+----------------------------------------
+  -> Removed unreachable block BB6 (label: none)

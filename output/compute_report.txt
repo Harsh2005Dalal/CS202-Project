@@ -1,0 +1,58 @@
+CFG Analysis Report: compute
+============================================================
+
+CFG METRICS (before / after optimization)
+----------------------------------------
+  Nodes: 3 -> 2
+  Edges: 2 -> 1
+
+OPTIMIZATION TIMINGS (ms)
+----------------------------------------
+  constant_folding        : 0.067
+  constant_propagation    : 0.091
+  cse                     : 0.033
+  dead_code_elimination   : 0.044
+  licm                    : 0.650
+  taint_analysis          : 0.034
+  unreachable_removal     : 0.627
+
+BASIC BLOCKS
+----------------------------------------
+BB1 [ENTRY]
+  Instructions    : decl y
+y = (8 * 2)
+decl z
+return y
+  IN (ReachDefs)  : set()
+  IN (LiveVars)   : {'x', 'y'}
+  OUT (LiveVars)  : set()
+
+BB2 [EXIT]
+  Instructions    : (empty)
+  IN (ReachDefs)  : {('z', 1), ('y', 1), ('x', 1)}
+  IN (LiveVars)   : set()
+  OUT (LiveVars)  : set()
+
+
+STATIC ANALYSIS RESULTS
+----------------------------------------
+Uninitialized Variable Issues:
+  * BB1: variable 'x'
+  * BB1: variable 'y'
+
+Dead Assignments:
+  * BB1: 'z = 99'
+  * BB1: 'x = 2'
+
+OPTIMIZATIONS APPLIED
+----------------------------------------
+  -> BB1: Folded 'x = (3 + 5)' -> 'x = 8'
+  -> BB1: Propagated constant in 'y = (x * 2)'
+  -> BB1: Eliminated dead assignment 'z = 99'
+  -> BB1: Eliminated dead assignment 'x = 8'
+  -> BB1: Eliminated dead assignment 'x = 2'
+  -> Removed unreachable block BB3 (label: none)
+
+TAINT ANALYSIS
+----------------------------------------
+  No taint warnings (or no tainted flow to sinks).

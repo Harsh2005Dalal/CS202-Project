@@ -1,0 +1,49 @@
+CFG Analysis Report: max
+============================================================
+
+BASIC BLOCKS
+----------------------------------------
+BB1 [ENTRY]
+  Instructions    : decl result
+if ((a > b))
+  IN (ReachDefs)  : set()
+  IN (LiveVars)   : {'a', 'b'}
+  OUT (LiveVars)  : {'a', 'b'}
+
+BB2 [EXIT]
+  Instructions    : (empty)
+  IN (ReachDefs)  : {('result', 3), ('result', 4)}
+  IN (LiveVars)   : set()
+  OUT (LiveVars)  : set()
+
+BB3 [TRUE]
+  Instructions    : result = a
+  IN (ReachDefs)  : set()
+  IN (LiveVars)   : {'a'}
+  OUT (LiveVars)  : {'result'}
+
+BB4 [FALSE]
+  Instructions    : result = b
+  IN (ReachDefs)  : set()
+  IN (LiveVars)   : {'b'}
+  OUT (LiveVars)  : {'result'}
+
+BB5 [MERGE]
+  Instructions    : decl x
+decl y
+decl z
+return result
+  IN (ReachDefs)  : {('result', 3), ('result', 4)}
+  IN (LiveVars)   : {'result'}
+  OUT (LiveVars)  : set()
+
+
+STATIC ANALYSIS RESULTS
+----------------------------------------
+No uninitialized variable issues.
+
+No dead assignments.
+
+OPTIMIZATIONS APPLIED
+----------------------------------------
+  -> Removed unreachable block BB6 (label: none)

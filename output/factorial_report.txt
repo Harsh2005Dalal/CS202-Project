@@ -1,0 +1,54 @@
+CFG Analysis Report: factorial
+============================================================
+
+BASIC BLOCKS
+----------------------------------------
+BB1 [ENTRY]
+  Instructions    : decl result
+decl i
+result = 1
+i = 1
+  IN (ReachDefs)  : set()
+  IN (LiveVars)   : {'n'}
+  OUT (LiveVars)  : {'i', 'result', 'n'}
+
+BB2 [EXIT]
+  Instructions    : (empty)
+  IN (ReachDefs)  : {('result', 4), ('i', 6), ('i', 1), ('result', 1)}
+  IN (LiveVars)   : set()
+  OUT (LiveVars)  : set()
+
+BB3 [FOR_COND]
+  Instructions    : for (...; (i <= n); ...)
+  IN (ReachDefs)  : {('result', 4), ('i', 6), ('i', 1), ('result', 1)}
+  IN (LiveVars)   : {'i', 'result', 'n'}
+  OUT (LiveVars)  : {'i', 'result', 'n'}
+
+BB4 [FOR_BODY]
+  Instructions    : result = (result * i)
+  IN (ReachDefs)  : {('result', 4), ('i', 6), ('i', 1), ('result', 1)}
+  IN (LiveVars)   : {'i', 'result', 'n'}
+  OUT (LiveVars)  : {'i', 'result', 'n'}
+
+BB5 [FOR_EXIT]
+  Instructions    : return result
+  IN (ReachDefs)  : {('result', 4), ('i', 6), ('i', 1), ('result', 1)}
+  IN (LiveVars)   : {'result'}
+  OUT (LiveVars)  : set()
+
+BB6 [FOR_INCR]
+  Instructions    : i = (i + 1)
+  IN (ReachDefs)  : {('result', 4), ('i', 6), ('i', 1)}
+  IN (LiveVars)   : {'i', 'result', 'n'}
+  OUT (LiveVars)  : {'i', 'result', 'n'}
+
+
+STATIC ANALYSIS RESULTS
+----------------------------------------
+No uninitialized variable issues.
+
+No dead assignments.
+
+OPTIMIZATIONS APPLIED
+----------------------------------------
+  -> Removed unreachable block BB7 (label: none)

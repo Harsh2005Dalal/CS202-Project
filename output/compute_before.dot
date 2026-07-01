@@ -1,0 +1,10 @@
+digraph "compute (Before)" {
+  graph [fontname="Helvetica", rankdir=TB];
+  node [shape=box, fontname="Courier", fontsize=10, style=filled, fillcolor=lightyellow];
+  edge [fontname="Helvetica", fontsize=9];
+  1 [label="BB1\n[ENTRY]\nx = 2\ndecl y\nx = (3 + 5)\ny = (x * 2)\ndecl z\nz = 99\nreturn y", fillcolor=lightgreen];
+  2 [label="BB2\n[EXIT]", fillcolor=lightsalmon];
+  3 [label="BB3", fillcolor=lightyellow];
+  1 -> 2 [label=""];
+  3 -> 2 [label=""];
+}

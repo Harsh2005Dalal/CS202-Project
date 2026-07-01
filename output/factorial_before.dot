@@ -1,0 +1,19 @@
+digraph "factorial (Before)" {
+  graph [fontname="Helvetica", rankdir=TB];
+  node [shape=box, fontname="Courier", fontsize=10, style=filled, fillcolor=lightyellow];
+  edge [fontname="Helvetica", fontsize=9];
+  1 [label="BB1\n[ENTRY]\ndecl result\ndecl i\nresult = 1\ni = 1", fillcolor=lightgreen];
+  2 [label="BB2\n[EXIT]", fillcolor=lightsalmon];
+  3 [label="BB3\n[FOR_COND]\nfor (...; (i <= n); ...)", fillcolor=lightblue];
+  4 [label="BB4\n[FOR_BODY]\nresult = (result * i)", fillcolor=lightyellow];
+  5 [label="BB5\n[FOR_EXIT]\nreturn result", fillcolor=lightyellow];
+  6 [label="BB6\n[FOR_INCR]\ni = (i + 1)", fillcolor=lightyellow];
+  7 [label="BB7", fillcolor=lightyellow];
+  1 -> 3 [label=""];
+  3 -> 4 [label="True"];
+  3 -> 5 [label="False"];
+  4 -> 6 [label=""];
+  5 -> 2 [label=""];
+  6 -> 3 [label=""];
+  7 -> 2 [label=""];
+}

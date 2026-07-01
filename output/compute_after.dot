@@ -1,0 +1,8 @@
+digraph "compute (After)" {
+  graph [fontname="Helvetica", rankdir=TB];
+  node [shape=box, fontname="Courier", fontsize=10, style=filled, fillcolor=lightyellow];
+  edge [fontname="Helvetica", fontsize=9];
+  1 [label="BB1\n[ENTRY]\ndecl y\ny = (8 * 2)\ndecl z\nreturn y", fillcolor=lightgreen];
+  2 [label="BB2\n[EXIT]", fillcolor=lightsalmon];
+  1 -> 2 [label=""];
+}
