@@ -1,3 +1,12 @@
+Programming Paradigms And pragmatics Course project CS202 
+
+Made By - 
+Tanmay Gupta
+Harsh Dalal
+Tanish Jain 
+Rhydam Sharma
+Dhaval Jain
+
 # C to Optimized CFG — Project README
 
 ## What This Project Does
